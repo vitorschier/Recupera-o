@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Suporte Técnico e Diagnóstico de Sistemas</title>
+</head>
+
+<body id="topo">
+<header>
+  <h1>Portal de Suporte Tecnico</h1>
+  <p>Sistema de chamados da empresa</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#chamados">Chamados</a></li>
+    <li><a href="#formulario">Abrir Chamado</a></li>
+    <li><a href="#tabela">Tabela</a></li>
+    <li><a href="#docs">Comandos</a></li>
+    <li><a href="#faq">Duvidas</a></li>
+    <li><a href="#status">Status</a></li>
+  </ul>
+  <p>Links uteis:</p>
+  <ul>
+    <li><a href="https://developer.mozilla.org/pt-BR/" target="_blank">MDN - documentacao html</a></li>
+    <li><a href="https://learn.microsoft.com/pt-br/windows-server/" target="_blank">Microsoft - Windows Server</a></li>
+    <li><a href="https://ubuntu.com/server/docs" target="_blank">Ubuntu Server</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="chamados">
+    <h2>Chamados Abertos</h2>
+
+    <article>
+      <h3>Chamado 001 - Computador nao liga</h3>
+      <p>Usuario: Carboneiro - Setor: Contabilidade</p>
+      <p>O computador dele nao liga desde ontem de manha. Ja tentou ligar na tomada diferente mas nao funcionou.</p>
+      <p>Status: <mark>URGENTE - aguardando tecnico</mark></p>
+    </article>
+
+    <article>
+      <h3>Chamado 002 - Sem internet</h3>
+      <p>Usuario: Bernabei - Setor: RH</p>
+      <p>A internet parou de funcionar na maquina dela depois que o tecnico trocou o switch ontem.</p>
+      <p>Status: Em atendimento</p>
+    </article>
+
+    <article>
+      <h3>Chamado 003 - Impressora com problema</h3>
+      <p>Usuario: Alan Patrick - Setor: Recepção</p>
+      <p>A impressora nao imprime nada. Aparece erro na tela mas ele nao anotou qual era.</p>
+      <p>Status: Aguardando usuario informar o erro</p>
+    </article>
+
+  </section>
+
+  <section id="formulario">
+    <h2>Abrir Chamado Tecnico</h2>
+    <p>Preencha os campos abaixo para abrir um chamado.</p>
+
+    <form action="#" method="post">
+
+      <fieldset>
+        <legend>Seus dados</legend>
+
+        <label for="nome">Seu nome:</label>
+        <input type="text" id="nome" name="nome" placeholder="Ex: Joao da Silva" required>
+        <br><br>
+
+        <label for="email">Seu email:</label>
+        <input type="email" id="email" name="email" placeholder="joao@empresa.com" required>
+        <br><br>
+
+        <label for="ip">IP da maquina (ex: 192.168.1.10):</label>
+        <input type="text" id="ip" name="ip" pattern="^(\d{1,3}\.){3}\d{1,3}$" title="Digite um IP valido" required>
+        <br><br>
+
+        <label for="data">Data do problema:</label>
+        <input type="date" id="data" name="data" required>
+      </fieldset>
+
+      <br>
+
+      <fieldset>
+        <legend>Detalhes do problema</legend>
+
+        <label for="tipo">Tipo de problema:</label>
+        <select id="tipo" name="tipo" required>
+          <option value="">-- Escolha --</option>
+          <optgroup label="Rede">
+            <option value="sem-internet">Sem internet</option>
+            <option value="lento">Rede lenta</option>
+          </optgroup>
+          <optgroup label="Hardware">
+            <option value="nao-liga">Computador nao liga</option>
+            <option value="superaquecendo">Superaquecendo</option>
+          </optgroup>
+          <optgroup label="Software">
+            <option value="virus">Virus</option>
+            <option value="tela-azul">Tela azul</option>
+          </optgroup>
+        </select>
+        <br><br>
+
+        <label for="erro">Mensagem de erro (se tiver):</label>
+        <input type="text" id="erro" name="erro" list="erros-comuns">
+        <datalist id="erros-comuns">
+          <option value="Tela azul - BSOD">
+          <option value="Sem sinal de rede">
+          <option value="Acesso negado">
+          <option value="Disco cheio">
+          <option value="Conexao recusada">
+        </datalist>
+        <br><br>
+
+        <p>Prioridade:</p>
+        <label><input type="radio" name="prioridade" value="baixa"> Baixa - nao impede o trabalho</label><br>
+        <label><input type="radio" name="prioridade" value="media"> Media - dificulta mas da pra trabalhar</label><br>
+        <label><input type="radio" name="prioridade" value="alta"> Alta - nao consigo trabalhar</label><br>
+        <label><input type="radio" name="prioridade" value="critica"> <mark>Critica - afeta varios usuarios</mark></label>
+        <br><br>
+
+        <label for="descricao">Descreva o problema:</label><br>
+        <textarea id="descricao" name="descricao" rows="5" cols="50" placeholder="Descreva o que aconteceu..." required></textarea>
+      </fieldset>
+
+      <br>
+      <button type="submit">Enviar</button>
+      <button type="reset">Limpar</button>
+
+    </form>
+  </section>
+
+  <section id="tabela">
+    <h2>Tabela de Chamados</h2>
+
+    <table>
+      <caption>Chamados de maio de 2026</caption>
+      <thead>
+        <tr>
+          <th>Numero</th>
+          <th>Usuario</th>
+          <th>Setor</th>
+          <th>Problema</th>
+          <th>Prioridade</th>
+          <th>Status</th>
+          <th>Tecnico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>Carboneiro</td>
+          <td>Contabilidade</td>
+          <td>Computador nao liga</td>
+          <td><mark>Critica</mark></td>
+          <td>Aguardando</td>
+          <td rowspan="2">Lucas TI</td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Bernabei</td>
+          <td>RH</td>
+          <td>Sem internet</td>
+          <td>Alta</td>
+          <td>Em atendimento</td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td colspan="2">Alan Patrick - Recepcao</td>
+          <td>Impressora com erro</td>
+          <td>Media</td>
+          <td>Aguardando</td>
+          <td>Pedro TI</td>
+        </tr>
+        <tr>
+          <td>004</td>
+          <td>Gabriel M</td>
+          <td>Financeiro</td>
+          <td>Tela azul</td>
+          <td>Alta</td>
+          <td>Resolvido</td>
+          <td>Lucas TI</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5">Total: 4 chamados</td>
+          <td colspan="2">Resolvidos: 1 | Pendentes: 3</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section id="docs">
+    <h2>Documentacao Tecnica</h2>
+    <p>Alguns comandos que a equipe de <abbr title="Tecnologia da Informacao">TI</abbr> usa no dia a dia.</p>
+
+    <article>
+      <h3>Testar a rede com ping</h3>
+      <p>O comando <code>ping</code> serve pra ver se a maquina consegue falar com outra na rede. Voce manda um pacote <abbr title="Internet Control Message Protocol - protocolo que testa comunicacao entre maquinas">ICMP</abbr> e espera resposta.</p>
+
+      <pre><code>ping 8.8.8.8</code></pre>
+
+      <p>Para parar aperte <kbd>Ctrl</kbd> + <kbd>C</kbd></p>
+
+      <p>Se funcionar aparece algo assim:</p>
+      <samp>
+        64 bytes from 8.8.8.8: icmp_seq=1 time=12ms
+        64 bytes from 8.8.8.8: icmp_seq=2 time=11ms
+        0% packet loss
+      </samp>
+    </article>
+
+    <article>
+      <h3>Ver o IP da maquina no Windows</h3>
+      <p>Aperte <kbd>Windows</kbd> + <kbd>R</kbd>, escreva <code>cmd</code> e aperte <kbd>Enter</kbd>. Depois digita:</p>
+
+      <pre><code>ipconfig</code></pre>
+
+      <p>O <abbr title="Internet Protocol - protocolo que define o endereco de cada dispositivo na rede">IP</abbr> vai aparecer como "Endereco IPv4".</p>
+      <p><mark>Anote o IP antes de abrir um chamado, isso ajuda muito o tecnico!</mark></p>
+
+      <p>Se quiser renovar o <abbr title="Dynamic Host Configuration Protocol - protocolo que distribui IPs automaticamente">DHCP</abbr> automaticamente:</p>
+      <pre><code>ipconfig /release
+ipconfig /renew</code></pre>
+
+      <p>Outras siglas que aparecem bastante:</p>
+      <ul>
+        <li><abbr title="Domain Name System">DNS</abbr> - converte nomes de site em IP</li>
+        <li><abbr title="Random Access Memory">RAM</abbr> - memoria do computador</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="faq">
+    <h2>Duvidas Frequentes</h2>
+
+    <details>
+      <summary>O computador esta lento, o que pode ser?</summary>
+      <p>Pode ser varias coisas. As mais comuns sao:</p>
+      <ul>
+        <li>Disco cheio (menos de 10% livre ja deixa lento)</li>
+        <li>Muitos programas abrindo junto com o Windows</li>
+        <li>Virus ou programa ruim rodando por baixo</li>
+      </ul>
+      <p>Tente abrir o Gerenciador de Tarefas com <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> e ver se tem algo consumindo muito.</p>
+    </details>
+
+    <details>
+      <summary>A internet caiu, o que faço antes de chamar o tecnico?</summary>
+      <p>Antes de abrir chamado tente isso:</p>
+      <ol>
+        <li>Verifice se o cabo esta bem plugado</li>
+        <li>Veja se outros computadores da sala tambem estão sem internet</li>
+        <li>Reinicie o computador</li>
+        <li>Se ainda nao funcionar, abra o chamado</li>
+      </ol>
+      <p><mark>Informe no chamado se somente sua maquina caiu ou se caiu para todos.</mark></p>
+    </details>
+
+    <details>
+      <summary>Apareceu tela azul (<abbr title="Blue Screen of Death - Tela Azul da Morte, erro grave do Windows">BSOD</abbr>), perdi tudo?</summary>
+      <p>Arquivos ja salvos ficam seguros. O que estava aberto e nao foi salvo provavelmente perdeu.</p>
+      <p><mark>Tente anotar o codigo de erro que aparece na tela azul antes de reiniciar.</mark> Isso ajuda muito o tecnico a descobrir o problema.</p>
+    </details>
+
+  </section>
+
+  <section id="status">
+    <h2>Status dos Servidores</h2>
+
+    <article>
+      <h3>Servidor Principal</h3>
+
+      <p>Chamados resolvidos essa semana:</p>
+      <progress value="6" max="10">6 de 10</progress> 6 de 10
+
+      <p>Uso do processador (<abbr title="Central Processing Unit - o processador principal do computador">CPU</abbr>):</p>
+      <meter value="65" min="0" max="100" low="70" high="85" optimum="30">65%</meter> 65%
+
+      <p>Uso do disco:</p>
+      <meter value="920" min="0" max="1000" low="700" high="900" optimum="300">920GB</meter>
+      <mark>920GB de 1000GB - disco quase cheio!</mark>
+    </article>
+  </section>
+
+  <aside>
+    <h2>Avisos</h2>
+    <h3>Horario de atendimento</h3>
+    <p>Segunda a sexta das 08h as 18h. Fora desse horario so atende chamado <mark>critico</mark>.</p>
+    <h3>Emergencia</h3>
+    <p>Plantao TI: (51) 99999-0000</p>
+
+    <figure>
+      <img src="https://www.eabel.com/wp-content/uploads/2024/09/Network-patch-panel-with-labeled-blue-Ethernet-cables.webp" alt="Rack de servidores com cabos de rede coloridos organizados e equipamentos como switches e patch panels em datacenter" width="300">
+      <figcaption>Rack de servidores da empresa foto tirada em março de 2026.</figcaption>
+    </figure>
+  </aside>
+
+</main>
+
+<footer>
+  <p>Portal de Suporte Tecnico - <abbr title="Tecnologia da Informacao">TI</abbr> da empresa - 2026</p>
+  <p>Trabalho de recuperacao - Informatica Tecnica</p>
+  <p><a href="#topo">Voltar ao topo</a></p>
+</footer>
+
+</body>
+</html>
